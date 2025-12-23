@@ -5,6 +5,7 @@ import de.dragonrex.commands.impl.ExitCommand;
 import de.dragonrex.commands.impl.HelpCommand;
 import de.dragonrex.database.commands.CreateDatabaseFile;
 import de.dragonrex.database.commands.LoadDatabaseFile;
+import de.dragonrex.server.DatabaseServer;
 import org.jline.reader.EndOfFileException;
 import org.jline.reader.LineReader;
 import org.jline.reader.LineReaderBuilder;
@@ -15,6 +16,8 @@ import org.jline.terminal.TerminalBuilder;
 public class TinyBase {
     static void main() {
         try {
+            DatabaseServer server = new DatabaseServer(8080);
+            server.start();
 
             Terminal terminal = TerminalBuilder.builder()
                     .system(true)
